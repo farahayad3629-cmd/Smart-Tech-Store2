@@ -1,0 +1,559 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | Techora</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="shop.js" defer></script>
+</head>
+
+<body>
+
+<section class="navbar">
+  <div class="navbar-logo">
+    <a href="index.html" class="logo-box"><span>T</span></a>
+    <a href="index.html" class="logo-name">Techora</a>
+  </div>
+
+  <nav class="navbar-links">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="shop.html" class="nav-link active">Shop</a>
+    <a href="shop.html?category=Watches" class="nav-link">Watches</a>
+    <a href="shop.html?category=Audio" class="nav-link">Audio</a>
+    <a href="index.html#checkout" class="nav-link">Checkout</a>
+  </nav>
+
+  <div class="navbar-icons">
+    <a href="shop.html" class="nav-icon">
+      <span class="material-symbols-outlined">search</span>
+    </a>
+    <a href="index.html#checkout" class="nav-icon cart-icon">
+      <span class="material-symbols-outlined">shopping_bag</span>
+      <span class="cart-badge" id="cartBadge" data-count="0">0</span>
+    </a>
+  </div>
+</section>
+
+    <!-- SHOP SECTION -->
+    <section class="shop">
+
+    
+<!-- SHOP HERO -->
+<div class="shop-hero">
+
+    <div class="shop-hero-image">
+        
+<img
+    src="https://images.unsplash.com/photo-1766047125688-49929e2fb131?auto=format&fit=crop&w=1800&q=85"
+    alt="Minimalist modern interior">
+
+    </div>
+
+    <div class="shop-hero-overlay"></div>
+
+    <div class="shop-hero-content">
+        <h1>Shop</h1>
+    </div>
+
+</div>
+
+
+
+        <!-- SHOP CONTAINER -->
+        <div class="shop-container">
+
+            <!-- SHOP HEADER -->
+            <div class="shop-header">
+
+                <div>
+                    <h2>Give all you need</h2>
+                    <p>Discover products you'll love.</p>
+                </div>
+
+                <div class="shop-search">
+                    <span class="material-symbols-outlined">search</span>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search products...">
+                </div>
+
+            </div>
+
+
+            <!-- SHOP CONTENT -->
+            <div class="shop-content">
+
+                <!-- SIDEBAR -->
+                <aside class="shop-sidebar">
+
+                    <div class="filter-group">
+
+                        <h3>Category</h3>
+
+                        <div class="category-list">
+
+                            <button class="category-btn active"
+                                data-category="all">
+                                <span>All products</span>
+                                <span class="category-count">0</span>
+                            </button>
+
+                            <button class="category-btn"
+                                data-category="Watches">
+                                <span>Watches</span>
+                                <span class="category-count">0</span>
+                            </button>
+
+                            <button class="category-btn"
+                                data-category="Audio">
+                                <span>Audio</span>
+                                <span class="category-count">0</span>
+                            </button>
+
+                            <button class="category-btn"
+                                data-category="Phones">
+                                <span>Phones</span>
+                                <span class="category-count">0</span>
+                            </button>
+
+                            <button class="category-btn"
+                                data-category="Cameras">
+                                <span>Cameras</span>
+                                <span class="category-count">0</span>
+                            </button>
+
+                            <button class="category-btn"
+                                data-category="Accessories">
+                                <span>Accessories</span>
+                                <span class="category-count">0</span>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PRICE FILTER -->
+                    <div class="filter-group price-filter">
+
+                        <div class="filter-title">
+                            <h3>Max price</h3>
+                            <span id="priceValue">$900</span>
+                        </div>
+
+                        <input
+                            type="range"
+                            id="maxPrice"
+                            min="0"
+                            max="900"
+                            value="900"
+                            step="1">
+
+                        <div class="price-labels">
+                            <span>$0</span>
+                            <span>$900</span>
+                        </div>
+
+                    </div>
+
+                    <button id="resetFilters" class="reset-filters">
+                        Reset filters
+                    </button>
+
+                </aside>
+
+
+                <!-- PRODUCTS AREA -->
+                <div class="shop-products-area">
+
+                    <div class="products-toolbar">
+
+                        <p id="productsCount">
+                            Showing 10 products
+                        </p>
+
+                        <select id="sortProducts">
+                            <option value="featured">Sort: Featured</option>
+                            <option value="low">Price: Low to High</option>
+                            <option value="high">Price: High to Low</option>
+                            <option value="rating">Highest Rated</option>
+                            <option value="name">Name: A to Z</option>
+                        </select>
+
+                    </div>
+
+
+                    <!-- PRODUCTS GRID -->
+                    <div class="shop-products-grid" id="productsGrid">
+
+
+                        <!-- PRODUCT 1 -->
+                        <article class="shop-product"
+                            data-name="Pulse Ultra Smartwatch"
+                            data-review="1.4k reviews"
+                            data-rate="4.9"
+                            data-image="https://images.unsplash.com/photo-1523275335684-37898b6baf30"
+                            data-category="Watches"
+                            data-price="199">
+
+                            <div class="shop-product-image">
+                                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=85"
+                                    alt="Pulse Ultra Smartwatch">
+                                <span class="product-tag">New</span>
+                                <span class="product-category">Watches</span>
+                            </div>
+
+                            <div class="shop-product-info">
+                                <h3>Pulse Ultra Smartwatch</h3>
+                                <div class="shop-product-meta">
+                                    <span class="shop-rating">★ 4.9 (1.4k reviews)</span>
+                                    <strong>$199</strong>
+                                </div>
+                                <div class="shop-product-buttons">
+                                    <button class="add-cart">Add to Cart</button>
+                                    <button class="view-product">View</button>
+                                </div>
+                            </div>
+                        </article>
+
+
+                        <!-- PRODUCT 2 -->
+                        <article class="shop-product"
+                            data-name="Pulse Active Band"
+                            data-review="980 reviews"
+                            data-rate="4.7"
+                            data-image="https://images.unsplash.com/photo-1544117519-31a4b719223d"
+                            data-category="Watches"
+                            data-price="149">
+
+                            <div class="shop-product-image">
+                                <img src="https://images.unsplash.com/photo-1544117519-31a4b719223d?auto=format&fit=crop&w=700&q=85"
+                                    alt="Pulse Active Band">
+                                <span class="product-category">Watches</span>
+                            </div>
+
+                            <div class="shop-product-info">
+                                <h3>Pulse Active Band</h3>
+                                <div class="shop-product-meta">
+                                    <span class="shop-rating">★ 4.7 (980 reviews)</span>
+                                    <strong>$149</strong>
+                                </div>
+                                <div class="shop-product-buttons">
+                                    <button class="add-cart">Add to Cart</button>
+                                    <button class="view-product">View</button>
+                                </div>
+                            </div>
+                        </article>
+
+
+                        <!-- PRODUCT 3 -->
+                        <article class="shop-product"
+                            data-name="Pulse Sport Edition"
+                            data-review="640 reviews"
+                            data-rate="4.6"
+                            data-image="https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d"
+                            data-category="Watches"
+                            data-price="129">
+
+                            <div class="shop-product-image">
+                                <img src="https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?auto=format&fit=crop&w=700&q=85"
+                                    alt="Pulse Sport Edition">
+                                <span class="product-category">Watches</span>
+                            </div>
+
+                            <div class="shop-product-info">
+                                <h3>Pulse Sport Edition</h3>
+                                <div class="shop-product-meta">
+                                    <span class="shop-rating">★ 4.6 (640 reviews)</span>
+                                    <strong>$129</strong>
+                                </div>
+                                <div class="shop-product-buttons">
+                                    <button class="add-cart">Add to Cart</button>
+                                    <button class="view-product">View</button>
+                                </div>
+                            </div>
+                        </article>
+
+
+                        <!-- PRODUCT 4 -->
+                        <article class="shop-product"
+                            data-name="Aura Minimal Watch"
+                            data-review="420 reviews"
+                            data-rate="4.5"
+                            data-image="https://images.unsplash.com/photo-1524805444758-089113d48a6d"
+                            data-category="Watches"
+                            data-price="119">
+
+                            <div class="shop-product-image">
+                                <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=85"
+                                    alt="Aura Minimal Watch">
+                                <span class="product-tag">New</span>
+                                <span class="product-category">Watches</span>
+                            </div>
+
+                            <div class="shop-product-info">
+                                <h3>Aura Minimal Watch</h3>
+                                <div class="shop-product-meta">
+                                    <span class="shop-rating">★ 4.5 (420 reviews)</span>
+                                    <strong>$119</strong>
+                                </div>
+                                <div class="shop-product-buttons">
+                                    <button class="add-cart">Add to Cart</button>
+                                    <button class="view-product">View</button>
+                                </div>
+                            </div>
+                        </article>
+
+
+                        <!-- PRODUCT 5 -->
+                        <article class="shop-product"
+                            data-name="Silence ANC Max"
+                            data-review="2.3k reviews"
+                            data-rate="4.9"
+                            data-image="https://images.unsplash.com/photo-1505740420928-5e560c06d30e"
+                            data-category="Audio"
+                            data-price="249">
+
+                            <div class="shop-product-image">
+                                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=85"
+                                    alt="Silence ANC Max">
+                                <span class="product-tag">Hot</span>
+                                <span class="product-category">Audio</span>
+                            </div>
+
+                            <div class="shop-product-info">
+                                <h3>Silence ANC Max</h3>
+                                <div class="shop-product-meta">
+                                    <span class="shop-rating">★ 4.9 (2.3k reviews)</span>
+                                    <strong>$249</strong>
+                                </div>
+                                <div class="shop-product-buttons">
+                                    <button class="add-cart">Add to Cart</button>
+                                    <button class="view-product">View</button>
+                                </div>
+                            </div>
+                        </article>
+
+
+                        <!-- PRODUCT 6 -->
+                        <article class="shop-product"
+                            data-name="Buds Air Pro"
+                            data-review="2k reviews"
+                            data-rate="4.8"
+                            data-image="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1"
+                            data-category="Audio"
+                            data-price="129">
+
+                            <div class="shop-product-image">
+                                <img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=700&q=85"
+                                    alt="Buds Air Pro">
+                                <span class="product-category">Audio</span>
+                            </div>
+
+                            <div class="shop-product-info">
+                                <h3>Buds Air Pro</h3>
+                                <div class="shop-product-meta">
+                                    <span class="shop-rating">★ 4.8 (2k reviews)</span>
+                                    <strong>$129</strong>
+                                </div>
+                                <div class="shop-product-buttons">
+                                    <button class="add-cart">Add to Cart</button>
+                                    <button class="view-product">View</button>
+                                </div>
+                            </div>
+                        </article>
+
+
+                        <!-- PRODUCT 7 -->
+                        <article class="shop-product"
+                            data-name="Boom Portable Speaker"
+                            data-review="1.5k reviews"
+                            data-rate="4.7"
+                            data-image="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1"
+                            data-category="Audio"
+                            data-price="79">
+
+                            <div class="shop-product-image">
+                                <img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=700&q=85"
+                                    alt="Boom Portable Speaker">
+                                <span class="product-category">Audio</span>
+                            </div>
+
+                            <div class="shop-product-info">
+                                <h3>Boom Portable Speaker</h3>
+                                <div class="shop-product-meta">
+                                    <span class="shop-rating">★ 4.7 (1.5k reviews)</span>
+                                    <strong>$79</strong>
+                                </div>
+                                <div class="shop-product-buttons">
+                                    <button class="add-cart">Add to Cart</button>
+                                    <button class="view-product">View</button>
+                                </div>
+                            </div>
+                        </article>
+
+
+                        <!-- PRODUCT 8 -->
+                        <article class="shop-product"
+                            data-name="Nova Ultra 5G"
+                            data-review="1.2k reviews"
+                            data-rate="4.8"
+                            data-image="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9"
+                            data-category="Phones"
+                            data-price="899">
+
+                            <div class="shop-product-image">
+                                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=85"
+                                    alt="Nova Ultra 5G">
+                                <span class="product-tag">New</span>
+                                <span class="product-category">Phones</span>
+                            </div>
+
+                            <div class="shop-product-info">
+                                <h3>Nova Ultra 5G</h3>
+                                <div class="shop-product-meta">
+                                    <span class="shop-rating">★ 4.8 (1.2k reviews)</span>
+                                    <strong>$899</strong>
+                                </div>
+                                <div class="shop-product-buttons">
+                                    <button class="add-cart">Add to Cart</button>
+                                    <button class="view-product">View</button>
+                                </div>
+                            </div>
+                        </article>
+
+
+                        <!-- PRODUCT 9 -->
+                        <article class="shop-product"
+                            data-name="Vision Mirrorless"
+                            data-review="460 reviews"
+                            data-rate="4.9"
+                            data-image="https://images.unsplash.com/photo-1516035069371-29a1b244cc32"
+                            data-category="Cameras"
+                            data-price="549">
+
+                            <div class="shop-product-image">
+                                <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=85"
+                                    alt="Vision Mirrorless">
+                                <span class="product-tag">Hot</span>
+                                <span class="product-category">Cameras</span>
+                            </div>
+
+                            <div class="shop-product-info">
+                                <h3>Vision Mirrorless</h3>
+                                <div class="shop-product-meta">
+                                    <span class="shop-rating">★ 4.9 (460 reviews)</span>
+                                    <strong>$549</strong>
+                                </div>
+                                <div class="shop-product-buttons">
+                                    <button class="add-cart">Add to Cart</button>
+                                    <button class="view-product">View</button>
+                                </div>
+                            </div>
+                        </article>
+
+
+                        <!-- PRODUCT 10 -->
+                        <article class="shop-product"
+                            data-name="Retro Mechanical Keyboard"
+                            data-review="930 reviews"
+                            data-rate="4.8"
+                            data-image="https://images.unsplash.com/photo-1587829741301-dc798b83add3"
+                            data-category="Accessories"
+                            data-price="89">
+
+                            <div class="shop-product-image">
+                                <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=85"
+                                    alt="Retro Mechanical Keyboard">
+                                <span class="product-tag">New</span>
+                                <span class="product-category">Accessories</span>
+                            </div>
+
+                            <div class="shop-product-info">
+                                <h3>Retro Mechanical Keyboard</h3>
+                                <div class="shop-product-meta">
+                                    <span class="shop-rating">★ 4.8 (930 reviews)</span>
+                                    <strong>$89</strong>
+                                </div>
+                                <div class="shop-product-buttons">
+                                    <button class="add-cart">Add to Cart</button>
+                                    <button class="view-product">View</button>
+                                </div>
+                            </div>
+                        </article>
+
+                    </div>
+
+                    <p id="noProducts" class="no-products" hidden>
+                        No products found. Try changing your filters.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+   <!-- ================= FOOTER SECTION ================= -->
+<section class="footer">
+
+    <div class="footer-top">
+
+        <!-- Brand -->
+        <div class="footer-brand">
+            <a href="#" class="footer-logo">
+                <span class="logo-box">T</span>
+                <span class="logo-name">Techora</span>
+            </a>
+            <p>Smart gadgets for everyday life. A demo store built with plain HTML, CSS and a little JavaScript.</p>
+        </div>
+
+        <!-- Shop Links -->
+        <div class="footer-links">
+            <h4>Shop</h4>
+            <a href="#">Watches</a>
+            <a href="#">Audio</a>
+            <a href="#">Phones</a>
+            <a href="#">Accessories</a>
+        </div>
+
+        <!-- Pages Links -->
+        <div class="footer-links">
+            <h4>Pages</h4>
+            <a href="#">Home</a>
+            <a href="#">All products</a>
+            <a href="#">Checkout</a>
+        </div>
+
+        <!-- Support Links -->
+        <div class="footer-links">
+            <h4>Support</h4>
+            <a href="#">Shipping</a>
+            <a href="#">Returns</a>
+            <a href="#">FAQ</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Techora. Student project, not a real store.</p>
+        <p>Photos from Unsplash</p>
+    </div>
+
+</section>
+
+</body>
+</html>
